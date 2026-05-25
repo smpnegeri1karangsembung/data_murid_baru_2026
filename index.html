@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistem Informasi Data Murid Baru - SMPN 1 Karangsembung</title>
+    <style>
+        :root {
+            --slate-primary: #0f172a;    /* Biru Slate Gelap */
+            --brand-blue: #1e40af;       /* Biru Royal Formal */
+            --brand-gold: #b45309;       /* Emas Muted Berkelas */
+            --text-main: #334155;        /* Warna teks abu gelap */
+            --border-neutral: #e2e8f0;   /* Garis abu-abu sangat tipis */
+            --bg-body: #e0f2fe;          /* LATAR BELAKANG WEB: Biru Muda Lembut (Sky Blue lembut) */
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-body);
+            min-height: 100vh;
+            padding: 50px 20px;
+            color: var(--text-main);
+            -webkit-font-smoothing: antialiased;
+        }
+
+        .container {
+            max-width: 800px;
+            background: #ffffff;
+            margin: 0 auto;
+            border-radius: 16px;
+            box-shadow: 0 10px 25px -5px rgba(30, 64, 175, 0.1), 0 8px 10px -6px rgba(30, 64, 175, 0.05);
+            overflow: hidden;
+        }
+
+        /* Header Profesional */
+        .header {
+            background-color: #ffffff;
+            padding: 40px 40px 30px 40px;
+            border-bottom: 1px solid var(--border-neutral);
+            display: flex;
+            align-items: center;
+            gap: 25px;
+        }
+
+        .logo {
+            width: 80px;
+            height: auto;
+            flex-shrink: 0;
+        }
+
+        .header-text {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .header h2 {
+            font-size: 0.9rem;
+            color: var(--brand-gold);
+            letter-spacing: 2px;
+            margin-bottom: 4px;
+            font-weight: 700;
+            text-transform: uppercase;
+        }
+
+        .header h1 {
+            font-size: 1.6rem;
+            color: var(--slate-primary);
+            font-weight: 800;
+            line-height: 1.2;
+            margin-bottom: 4px;
+        }
+
+        .header p {
+            font-size: 1rem;
+            color: #64748b;
+            font-weight: 500;
+        }
+
+        /* Form Layout */
+        form {
+            padding: 40px;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            column-gap: 30px;
+            row-gap: 20px;
+        }
+
+        /* Sub-Judul Elegan */
+        .section-title {
+            grid-column: span 2;
+            font-size: 1.1rem;
+            color: var(--slate-primary);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            padding-bottom: 8px;
+            border-bottom: 2px solid var(--brand-blue);
+            margin: 20px 0 5px 0;
+            font-weight: 700;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .full-width {
+            grid-column: span 2;
+        }
+
+        form label {
+            margin-bottom: 6px;
+            font-weight: 600;
+            color: var(--slate-primary);
+            font-size: 0.88rem;
+        }
+
+        /* Input Minimalis */
+        input[type="text"],
+        input[type="number"],
+        input[type="date"],
+        select,
+        textarea {
+            width: 100%;
+            padding: 10px 14px;
+            border: 1px solid var(--border-neutral);
+            background-color: #ffffff;
+            border-radius: 6px;
+            font-size: 0.95rem;
+            color: #1e293b;
+            transition: all 0.2s ease-in-out;
+        }
+
+        input[type="text"]::placeholder,
+        input[type="number"]::placeholder,
+        textarea::placeholder {
+            color: #94a3b8;
+        }
+
+        input:focus, select:focus, textarea:focus {
+            outline: none;
+            border-color: var(--brand-blue);
+            box-shadow: 0 0 0 3px rgba(30, 64, 175, 0.1);
+        }
+
+        /* Radio Pilihan Rapih */
+        .radio-group {
+            display: flex;
+            gap: 30px;
+            padding: 10px 0;
+        }
+
+        .radio-group label {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            cursor: pointer;
+            font-weight: 500;
+            color: var(--text-main);
+            font-size: 0.95rem;
+        }
+
+        input[type="radio"] {
+            accent-color: var(--brand-blue);
+            width: 16px;
+            height: 16px;
+        }
+
+        /* Tombol Submit */
+        .btn-container {
+            grid-column: span 2;
+            margin-top: 30px;
+        }
+
+        button {
+            width: 100%;
+            background-color: var(--brand-blue);
+            color: #ffffff;
+            border: none;
+            padding: 14px;
+            font-size: 1rem;
+            font-weight: 600;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: background-color 0.2s ease;
+            letter-spacing: 0.5px;
+        }
+
+        button:hover {
+            background-color: #1d4ed8;
+        }
+
+        button:active {
+            background-color: #1e40af;
+        }
+
+        /* Pop-up Balloon */
+        .popup {
+            position: fixed;
+            top: -100px;
+            left: 50%;
+            transform: translateX(-50%);
+            background-color: #0f172a;
+            color: #ffffff;
+            padding: 14px 28px;
+            border-radius: 8px;
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-weight: 500;
+            font-size: 0.95rem;
+            border-left: 4px solid #10b981;
+            transition: top 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+            z-index: 1000;
+        }
+
+        .popup.show {
+            top: 25px;
+        }
+
+        /* Responsive Mobile */
+        @media (max-width: 700px) {
+            .header {
+                flex-direction: column;
+                text-align: center;
+                padding: 30px 20px;
+            }
+            .form-grid {
+                grid-template-columns: 1fr;
+                row-gap: 18px;
+            }
+            .section-title, .full-width, .btn-container {
+                grid-column: span 1;
+            }
+            form {
+                padding: 25px 20px;
+            }
+            body {
+                padding: 15px 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Popup Notifikasi -->
+    <div id="popup-success" class="popup">
+        <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M10 0C4.48 0 0 4.48 0 10C0 15.52 4.48 20 10 20C15.52 20 20 15.52 20 10C20 4.48 15.52 0 10 0ZM8 15L3 10L4.41 8.59L8 12.17L15.59 4.58L17 6L8 15Z" fill="#10b981"/>
+        </svg>
+        <span>Data berhasil disimpan ke sistem spreadsheet.</span>
+    </div>
+
+    <div class="container">
+        <!-- Header -->
+        <div class="header">
+            <img class="logo" src="logo.png" alt="Logo Tut Wuri Handayani">
+            <div class="header-text">
+                <h2>DATA MURID BARU</h2>
+                <h1>SMP NEGERI 1 KARANGSEMBUNG</h1>
+                <p>Tahun Pelajaran 2026-2027</p>
+            </div>
+        </div>
+
+        <!-- Form Input -->
+        <form id="pendaftaranForm">
+            <div class="form-grid">
+                
+                <div class="section-title">Identitas Pribadi Siswa</div>
+                
+                <div class="form-group">
+                    <label for="no_urut">No. Urut</label>
+                    <input type="number" id="no_urut" name="no_urut" required placeholder="e.g. 01">
+                </div>
+
+                <div class="form-group">
+                    <label for="nisn">NISN</label>
+                    <input type="text" id="nisn" name="nisn" required placeholder="10 digit Nomor Induk Siswa Nasional">
+                </div>
+
+                <div class="form-group">
+                    <label for="nama">Nama Lengkap</label>
+                    <input type="text" id="nama" name="nama" required placeholder="Sesuai dengan ijazah/akta">
+                </div>
+
+                <div class="form-group">
+                    <label>Jenis Kelamin</label>
+                    <div class="radio-group">
+                        <label><input type="radio" name="jenis_kelamin" value="Laki-laki" required> Laki-laki</label>
+                        <label><input type="radio" name="jenis_kelamin" value="Perempuan"> Perempuan</label>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="tempat_lahir">Tempat Lahir</label>
+                    <input type="text" id="tempat_lahir" name="tempat_lahir" required placeholder="Kabupaten/Kota lahir">
+                </div>
+
+                <div class="form-group">
+                    <label for="tanggal_lahir">Tanggal Lahir</label>
+                    <input type="date" id="tanggal_lahir" name="tanggal_lahir" required>
+                </div>
+
+                <div class="form-group full-width">
+                    <label for="asal_sekolah">Asal Sekolah (SD/MI)</label>
+                    <input type="text" id="asal_sekolah" name="asal_sekolah" required placeholder="Nama instansi sekolah asal">
+                </div>
+
+                <div class="form-group full-width">
+                    <label for="alamat">Alamat Domisili Rumah</label>
+                    <textarea id="alamat" name="alamat" rows="3" required placeholder="Nama jalan, nomor rumah, RT/RW, desa/kelurahan, kecamatan"></textarea>
+                </div>
+
+                <div class="section-title">Opsi Jalur Seleksi</div>
+
+                <div class="form-group">
+                    <label for="tahap1">Registrasi Tahap 1</label>
+                    <select id="tahap1" name="tahap1">
+                        <option value="-">-- Pilih opsi jika mendaftar di Tahap 1 --</option>
+                        <optgroup label="Afirmasi">
+                            <option value="Afirmasi - KETM">Afirmasi : KETM</option>
+                            <option value="Afirmasi - Disabilitas">Afirmasi : Disabilitas</option>
+                        </optgroup>
+                        <optgroup label="Prestasi">
+                            <option value="Prestasi - Lomba">Prestasi : Lomba</option>
+                            <option value="Prestasi - Nilai Rapor">Prestasi : Nilai Rapor</option>
+                        </optgroup>
+                        <optgroup label="Perpindahan Tugas Orang Tua">
+                            <option value="Perpindahan - ASN">Perpindahan Tugas : ASN</option>
+                            <option value="Perpindahan - GTK">Perpindahan Tugas : GTK</option>
+                        </optgroup>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="tahap2">Registrasi Tahap 2</label>
+                    <select id="tahap2" name="tahap2">
+                        <option value="-">-- Pilih opsi jika mendaftar di Tahap 2 --</option>
+                        <option value="Domisili">Zonasi : Domisili</option>
+                    </select>
+                </div>
+
+                <div class="btn-container">
+                    <button type="submit" id="submitBtn">Kirim dan Validasi Data</button>
+                </div>
+
+            </div>
+        </form>
+    </div>
+
+    <script>
+        const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbywfk9lktcf1fZ3jC724r9qea1jqdn_9JwhH7O7G4dSHrWGAWbo8TINDcziTeFoE1Gt/exec';
+
+        document.getElementById('pendaftaranForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const btn = document.getElementById('submitBtn');
+            btn.innerHTML = 'Memproses Transmisi Data...';
+            btn.disabled = true;
+
+            const formData = new FormData(this);
+
+            fetch(SCRIPT_URL, { method: 'POST', body: formData })
+            .then(response => {
+                const popup = document.getElementById('popup-success');
+                popup.classList.add('show');
+                
+                document.getElementById('pendaftaranForm').reset();
+                btn.innerHTML = 'Kirim dan Validasi Data';
+                btn.disabled = false;
+
+                setTimeout(() => {
+                    popup.classList.remove('show');
+                }, 4000);
+            })
+            .catch(error => {
+                alert('Sistem mendeteksi gangguan jaringan. Silakan periksa kembali konfigurasi integrasi Anda.');
+                btn.innerHTML = 'Kirim dan Validasi Data';
+                btn.disabled = false;
+            });
+        });
+    </script>
+</body>
+</html>
